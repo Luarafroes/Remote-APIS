@@ -109,10 +109,13 @@ function displayUsersData(usersArray) {
 
 // Display function for character data
 
+
 function displayCharacterData(charactersArray) {
     const container = document.getElementById("remote-data-container");
     let htmlOutput = "";
+    
 
+    
     charactersArray.forEach(character => {
         htmlOutput += `
         <div style="border: 1px solid #ccc; padding: 12px; border-radius: 6px;">
@@ -124,6 +127,7 @@ function displayCharacterData(charactersArray) {
             </p> </div>
         `;
     });
+    
     container.innerHTML = htmlOutput;
 }
 
@@ -162,4 +166,17 @@ document.getElementById("button-container").addEventListener("click", function(e
 }); 
 
 
+// add search functionality for all the api data, by filtering the displayed cards based on the search term matching the country name (for countries), user name (for users), character name (for characters), or film title (for Ghibli films). The search will be case-insensitive and will update the displayed cards in real-time as the user types in the search input.
+
+document.getElementById("search-input").addEventListener("input", function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const cards = document.querySelectorAll("#remote-data-container > div");
+    cards.forEach(card => {        const text = card.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
 
